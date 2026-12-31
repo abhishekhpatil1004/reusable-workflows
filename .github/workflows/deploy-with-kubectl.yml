@@ -6,10 +6,6 @@ on:
         description: "Deployment environment (e.g., STAGING, PRODUCTION)"
         required: true
         type: string
-      NAMESPACE:
-        description: "Kubernetes namespace to deploy the application"
-        required: true
-        type: string
       IMAGE_NAME:
         description: 'Docker image name without tag'
         required: true
@@ -23,7 +19,7 @@ jobs:
   deploy:
     environment: ${{ inputs.ENVIRONMENT}}
     env:
-      NAMESPACE: ${{ inputs.NAMESPACE }}
+      NAMESPACE: ${{ vars.NAMESPACE }}
 
     runs-on: github-actions-scaleset-demo
     steps:
